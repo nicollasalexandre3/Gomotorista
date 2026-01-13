@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>GoMotorista</title>
+    <link rel="icon" href="assets/favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <div class="logo">
+        <img src="assets/logo.png" alt="GoMotorista">
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>Ganho</h2>
+            <input id="ganho" type="number" placeholder="Valor (R$)">
+            <button class="btn-success" onclick="adicionarGanho()">Adicionar Ganho</button>
+        </div>
+
+        <div class="card">
+            <h2>Gasto</h2>
+            <select id="categoria">
+                <option value="">Categoria</option>
+                <option>Manutenção</option>
+                <option>Combustível</option>
+                <option>Refeição</option>
+            </select>
+            <input id="gasto" type="number" placeholder="Valor (R$)">
+            <button class="btn-primary" onclick="adicionarGasto()">Adicionar Gasto</button>
+        </div>
+
+        <div class="card resumo">
+            <h2>Resumo</h2>
+            <p>Ganhos <span>R$ <span id="totalGanhos">0.00</span></span></p>
+            <p>Gastos <span>R$ <span id="totalGastos">0.00</span></span></p>
+            <p class="lucro">Lucro <span>R$ <span id="lucro">0.00</span></span></p>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>Filtro</h2>
+        <select id="mes">
+            <option value="">Mês</option>
+            <option value="01">Jan</option>
+            <option value="02">Fev</option>
+            <option value="03">Mar</option>
+            <option value="04">Abr</option>
+            <option value="05">Mai</option>
+            <option value="06">Jun</option>
+            <option value="07">Jul</option>
+            <option value="08">Ago</option>
+            <option value="09">Set</option>
+            <option value="10">Out</option>
+            <option value="11">Nov</option>
+            <option value="12">Dez</option>
+        </select>
+        <input id="ano" type="number" placeholder="Ano">
+        <button class="btn-primary" onclick="atualizar()">Aplicar</button>
+    </div>
+
+    <div class="card extrato">
+        <h2>Extrato</h2>
+        <button class="btn-csv" onclick="exportarCSV()">Exportar CSV</button>
+        <ul id="lista"></ul>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
